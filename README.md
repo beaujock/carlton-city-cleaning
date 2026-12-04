@@ -46,5 +46,5 @@ Read them via `@/lib/contact`. They are inlined at build time, so rebuild after 
 - `app/sitemap.ts` → `/sitemap.xml`, `app/robots.ts` → `/robots.txt`, `app/manifest.ts` → `/manifest.webmanifest`.
 - Social share image: `app/opengraph-image.tsx`. iOS home screen icon: `app/apple-icon.tsx`.
 - LocalBusiness structured data (JSON-LD): `components/structured-data.tsx`, rendered on every page. Check it with Google's [Rich Results Test](https://search.google.com/test/rich-results).
-- Set `SITE_URL` and the `BUSINESS_*` variables in `.env.example` in production. Without `SITE_URL`, URLs fall back to the Vercel production domain, then localhost.
+- Set `SITE_URL` and the `BUSINESS_*` variables in `.env.example` in production. Without `SITE_URL`, production builds use https://www.carltoncitycleaning.com, Vercel previews use their own URL, and local dev uses localhost. Service areas default to Alberta, British Columbia and Saskatchewan.
 - Add new pages to `app/sitemap.ts`.

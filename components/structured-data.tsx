@@ -51,7 +51,7 @@ export function StructuredData() {
       postalCode: businessAddress.postalCode,
       addressCountry: businessAddress.country,
     },
-    areaServed: serviceAreas.map((name) => ({ "@type": "City", name })),
+    areaServed: serviceAreas.map((name) => ({ "@type": "AdministrativeArea", name })),
     openingHours,
     sameAs: socialProfiles,
     makesOffer: services.map((s) => ({

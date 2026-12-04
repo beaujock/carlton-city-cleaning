@@ -7,14 +7,17 @@
  * Anything left blank is simply left out of the structured data.
  */
 
-const env = (name: string) => process.env[name]?.trim() ?? "";
+const env = (name: string, fallback = "") => process.env[name]?.trim() || fallback;
 
 function resolveSiteUrl() {
   const explicit = env("SITE_URL");
   if (explicit) return explicit;
-  const vercel = env("VERCEL_PROJECT_PRODUCTION_URL");
-  if (vercel) return `https://${vercel}`;
-  return "http://localhost:3000";
+  // Local dev and Vercel preview builds keep their own origin; production uses the live domain.
+  if (process.env.NODE_ENV !== "production") return "http://localhost:3000";
+  if (process.env.VERCEL_ENV === "preview" && env("VERCEL_URL")) {
+    return `https://${env("VERCEL_URL")}`;
+  }
+  return "https://www.carltoncitycleaning.com";
 }
 
 /** Public origin of the site, without a trailing slash, e.g. https://www.example.ca */
@@ -28,11 +31,14 @@ export const businessAddress = {
   city: env("BUSINESS_CITY"),
   region: env("BUSINESS_REGION"),
   postalCode: env("BUSINESS_POSTAL_CODE"),
-  country: env("BUSINESS_COUNTRY"),
+  country: env("BUSINESS_COUNTRY", "CA"),
 };
 
-/** Cities or regions the business serves, comma separated in BUSINESS_SERVICE_AREAS. */
-export const serviceAreas = env("BUSINESS_SERVICE_AREAS")
+/** Provinces or cities the business serves (primary first), comma separated in BUSINESS_SERVICE_AREAS. */
+export const serviceAreas = env(
+  "BUSINESS_SERVICE_AREAS",
+  "Alberta, British Columbia, Saskatchewan",
+)
   .split(",")
   .map((s) => s.trim())
   .filter(Boolean);
@@ -49,7 +55,9 @@ export const socialProfiles = env("BUSINESS_SOCIAL_URLS")
   .map((s) => s.trim())
   .filter(Boolean);
 
-const where = businessAddress.city ? ` in ${businessAddress.city}` : "";
+// Name the city if we have one, otherwise the primary service area (Alberta).
+const primaryPlace = businessAddress.city || serviceAreas[0] || "";
+const where = primaryPlace ? ` in ${primaryPlace}` : "";
 
 export const siteTitle = `${siteName} | Home, Business & Construction Cleaning${where}`;
 
