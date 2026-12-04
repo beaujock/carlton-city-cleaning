@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { businessEmail, businessPhone, businessPhoneHref } from "@/lib/contact";
+import { businessPhone, businessPhoneHref } from "@/lib/contact";
 import { QuoteForm } from "./quote-form";
 
 export const metadata: Metadata = {
@@ -21,10 +21,6 @@ export default function QuotePage() {
         to talk? Call{" "}
         <a href={businessPhoneHref} className="font-semibold text-blue hover:underline">
           {businessPhone}
-        </a>{" "}
-        or email{" "}
-        <a href={`mailto:${businessEmail}`} className="font-semibold text-blue hover:underline">
-          {businessEmail}
         </a>
         .
       </p>

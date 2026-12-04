@@ -3,6 +3,7 @@ export const quoteFields = [
   "phone",
   "email",
   "preferredContact",
+  "city",
   "postalCode",
   "serviceType",
   "description",

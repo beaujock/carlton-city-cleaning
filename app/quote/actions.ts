@@ -29,6 +29,9 @@ function validate(values: QuoteRequest) {
   if (values.preferredContact !== "email" && values.preferredContact !== "phone")
     errors.preferredContact = "Choose how you'd like us to contact you.";
 
+  if (values.city.length < 2) errors.city = "Please enter your city.";
+  else if (values.city.length > 100) errors.city = "City name is too long.";
+
   if (!POSTAL_RE.test(values.postalCode))
     errors.postalCode = "Please enter a valid postal code (e.g. K1A 0B1).";
 

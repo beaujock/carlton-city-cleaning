@@ -124,23 +124,42 @@ export function QuoteForm() {
         <FieldError id="preferredContact-error" message={err("preferredContact")} />
       </fieldset>
 
-      <div className="sm:max-w-xs">
-        <label htmlFor="postalCode" className="font-semibold text-navy">
-          Postal code
-        </label>
-        <input
-          id="postalCode"
-          name="postalCode"
-          type="text"
-          autoComplete="postal-code"
-          placeholder="K1A 0B1"
-          required
-          maxLength={7}
-          defaultValue={v.postalCode}
-          className={`${inputClass} uppercase`}
-          {...a11y("postalCode")}
-        />
-        <FieldError id="postalCode-error" message={err("postalCode")} />
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div>
+          <label htmlFor="city" className="font-semibold text-navy">
+            City
+          </label>
+          <input
+            id="city"
+            name="city"
+            type="text"
+            autoComplete="address-level2"
+            required
+            maxLength={100}
+            defaultValue={v.city}
+            className={inputClass}
+            {...a11y("city")}
+          />
+          <FieldError id="city-error" message={err("city")} />
+        </div>
+        <div>
+          <label htmlFor="postalCode" className="font-semibold text-navy">
+            Postal code
+          </label>
+          <input
+            id="postalCode"
+            name="postalCode"
+            type="text"
+            autoComplete="postal-code"
+            placeholder="K1A 0B1"
+            required
+            maxLength={7}
+            defaultValue={v.postalCode}
+            className={`${inputClass} uppercase`}
+            {...a11y("postalCode")}
+          />
+          <FieldError id="postalCode-error" message={err("postalCode")} />
+        </div>
       </div>
 
       <div className="sm:max-w-sm">
