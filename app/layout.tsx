@@ -1,6 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { StructuredData } from "@/components/structured-data";
+import { siteDescription, siteName, siteTitle, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -10,8 +13,30 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Carlton City Cleaning",
-  description: "Professional cleaning services from Carlton City Cleaning Inc.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: siteTitle,
+    template: `%s | ${siteName}`,
+  },
+  description: siteDescription,
+  applicationName: siteName,
+  openGraph: {
+    type: "website",
+    siteName,
+    url: "/",
+    title: siteTitle,
+    description: siteDescription,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+  },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0e2a47",
 };
 
 export default function RootLayout({
@@ -24,9 +49,8 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col">
         <SiteHeader />
         <main className="flex-1 bg-mist">{children}</main>
-        <footer className="bg-navy py-8 text-center text-sm text-sky">
-          © Carlton City Cleaning Inc.
-        </footer>
+        <SiteFooter />
+        <StructuredData />
       </body>
     </html>
   );
