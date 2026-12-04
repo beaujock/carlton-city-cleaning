@@ -3,8 +3,14 @@ import { businessPhone, businessPhoneHref } from "@/lib/contact";
 import { QuoteForm } from "./quote-form";
 
 export const metadata: Metadata = {
-  title: "Get a Quote | Carlton City Cleaning",
-  description: "Request a free cleaning quote from Carlton City Cleaning.",
+  title: "Get a Free Cleaning Quote",
+  description:
+    "Request a free quote for home, office or construction site cleaning from Carlton City Cleaning. Tell us about the space and we'll get back to you.",
+  alternates: { canonical: "/quote" },
+  openGraph: {
+    url: "/quote",
+    title: "Get a Free Cleaning Quote | Carlton City Cleaning",
+  },
 };
 
 export default function QuotePage() {
