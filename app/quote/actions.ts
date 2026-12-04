@@ -2,6 +2,7 @@
 
 import {
   quoteFields,
+  serviceTypes,
   type QuoteField,
   type QuoteFormState,
 } from "./types";
@@ -30,6 +31,9 @@ function validate(values: QuoteRequest) {
 
   if (!POSTAL_RE.test(values.postalCode))
     errors.postalCode = "Please enter a valid postal code (e.g. K1A 0B1).";
+
+  if (!(serviceTypes as readonly string[]).includes(values.serviceType))
+    errors.serviceType = "Choose the type of service you need.";
 
   if (values.description.length < 10)
     errors.description = "Tell us a little more about the work (at least 10 characters).";

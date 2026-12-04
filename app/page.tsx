@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { businessEmail, businessPhone, businessPhoneHref } from "@/lib/contact";
 
 const services = [
   {
@@ -15,6 +14,12 @@ const services = [
     image: "/images/business-cleaning.svg",
     alt: "Illustration of an office building with a mop and bucket",
   },
+  {
+    title: "Construction site cleaning",
+    text: "Once the builders pack up, we move in. We clear away dust, debris and leftover materials, wipe down every surface and fixture, and scrub floors and windows so new builds and renovations are ready for handover, inspection or move-in day.",
+    image: "/images/construction-cleaning.svg",
+    alt: "Illustration of a newly built house with a crane, safety cone and broom",
+  },
 ];
 
 export default function Home() {
@@ -25,29 +30,31 @@ export default function Home() {
           <h1 className="max-w-2xl text-4xl font-extrabold leading-tight text-navy sm:text-5xl">
             A cleaner city, one space at a time.
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-steel">
-            From family homes to hotels, warehouses and corporate offices,
-            Carlton City Cleaning keeps every space spotless, whatever its size.
-          </p>
-          <div id="contact" className="mt-10 flex flex-wrap items-center gap-4">
-            <a
-              href={`mailto:${businessEmail}`}
-              className="inline-block rounded-full bg-navy px-6 py-3 font-semibold text-white transition hover:bg-blue"
-            >
-              Contact us
-            </a>
-            <a
-              href={businessPhoneHref}
-              className="font-semibold text-navy underline-offset-4 hover:underline"
-            >
-              {businessPhone}
-            </a>
+          <div className="mt-6 max-w-2xl space-y-4 text-lg text-steel">
+            <p>
+              At home, we handle everything from a thorough spring clean to
+              getting a place ready before you move in or spotless after you
+              move out. Selling or building? We make show homes and new builds
+              shine for their first viewing.
+            </p>
+            <p>
+              For businesses, we keep offices hygienic, from banks and corporate
+              headquarters to busy workplaces, sanitize kitchens and canteens,
+              look after lodges and hotels between guests, clean gyms down to
+              the equipment, and leave warehouses clean and organized.
+            </p>
+            <p>
+              On construction sites, we step in once the work is done, clearing
+              dust and debris so new builds and renovations are ready for
+              handover. Whatever the size of the space, Carlton City Cleaning
+              leaves it spotless.
+            </p>
           </div>
         </div>
       </section>
 
       <section className="bg-white">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-20 sm:px-6 md:grid-cols-2">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-20 sm:px-6 md:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
             <article
               key={s.title}
@@ -60,15 +67,9 @@ export default function Home() {
                 height={420}
                 className="h-auto w-full"
               />
-              <div className="flex flex-1 flex-col p-6 sm:p-8">
+              <div className="flex-1 p-6 sm:p-8">
                 <h2 className="text-2xl font-extrabold text-navy">{s.title}</h2>
                 <p className="mt-3 text-steel">{s.text}</p>
-                <Link
-                  href="/quote"
-                  className="mt-auto self-start pt-6 font-semibold text-blue underline-offset-4 hover:underline"
-                >
-                  Get a quote →
-                </Link>
               </div>
             </article>
           ))}

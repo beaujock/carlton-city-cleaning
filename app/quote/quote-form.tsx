@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { submitQuote } from "./actions";
-import { initialQuoteState, type QuoteField } from "./types";
+import { initialQuoteState, serviceTypes, type QuoteField } from "./types";
 
 const inputClass =
   "mt-2 block w-full rounded-lg border border-sky bg-white px-4 py-3 text-ink placeholder:text-steel/70 focus:border-blue focus:outline-none focus:ring-2 focus:ring-blue/30 aria-[invalid=true]:border-red-600";
@@ -141,6 +141,30 @@ export function QuoteForm() {
           {...a11y("postalCode")}
         />
         <FieldError id="postalCode-error" message={err("postalCode")} />
+      </div>
+
+      <div className="sm:max-w-sm">
+        <label htmlFor="serviceType" className="font-semibold text-navy">
+          Type of service
+        </label>
+        <select
+          id="serviceType"
+          name="serviceType"
+          required
+          defaultValue={v.serviceType ?? ""}
+          className={inputClass}
+          {...a11y("serviceType")}
+        >
+          <option value="" disabled>
+            Choose a service
+          </option>
+          {serviceTypes.map((service) => (
+            <option key={service} value={service}>
+              {service}
+            </option>
+          ))}
+        </select>
+        <FieldError id="serviceType-error" message={err("serviceType")} />
       </div>
 
       <div>

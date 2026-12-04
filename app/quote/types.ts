@@ -4,7 +4,15 @@ export const quoteFields = [
   "email",
   "preferredContact",
   "postalCode",
+  "serviceType",
   "description",
+] as const;
+
+export const serviceTypes = [
+  "Home cleaning",
+  "Business cleaning",
+  "Construction site cleaning",
+  "Other",
 ] as const;
 
 export type QuoteField = (typeof quoteFields)[number];
